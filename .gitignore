@@ -1,7 +1,11 @@
-.env
-*.pyc
-__pycache__/
-db.sqlite3
-staticfiles/
-.vercel/
+venv/
 .venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+db.sqlite3
+*.sqlite3
+.pytest_cache/
+.DS_Store
