@@ -1,0 +1,66 @@
+{% extends "dashboard/base.html" %}{% load dash %}
+{% block title %}نظرة عامة{% endblock %}
+{% block h1 %}نظرة عامة{% endblock %}
+{% block topright %}
+<span class="live" title="زوّار آخر ٥ دقايق"><i></i>{{ live }} دلوقتي</span>
+<div class="pills">{% for d, label in ranges.items %}<a href="?range={{ d }}" class="{% if d == days %}on{% endif %}">{{ label }}</a>{% endfor %}</div>
+{% endblock %}
+{% block content %}
+{% if not has_visits %}<div class="note">لسه مفيش زيارات متسجلة. الإحصائيات هتبدأ تظهر أول ما الزوار يفتحوا الموقع.</div>{% endif %}
+
+<section class="kpis">
+  <div class="card kpi"><span class="lbl">الزوار</span><b>{{ kpi.visitors.value }}</b>{% include "dashboard/_delta.html" with d=kpi.visitors.delta %}</div>
+  <div class="card kpi"><span class="lbl">مشاهدات الصفحات</span><b>{{ kpi.pageviews.value }}</b>{% include "dashboard/_delta.html" with d=kpi.pageviews.delta %}</div>
+  <div class="card kpi"><span class="lbl">طلبات بدأت</span><b>{{ kpi.orders.value }}</b>{% include "dashboard/_delta.html" with d=kpi.orders.delta %}</div>
+  <div class="card kpi"><span class="lbl">طلبات مدفوعة</span><b>{{ kpi.paid.value }}</b>{% include "dashboard/_delta.html" with d=kpi.paid.delta %}</div>
+  <div class="card kpi"><span class="lbl">نسبة التحويل</span><b>{{ kpi.conversion.value }}<small>%</small></b>{% include "dashboard/_delta.html" with d=kpi.conversion.delta %}</div>
+  {% for r in revenue_cards %}<div class="card kpi accent"><span class="lbl">الإيرادات ({{ r.currency }})</span><b>{{ r.value|floatformat:"0g" }}</b>{% include "dashboard/_delta.html" with d=r.delta %}</div>{% endfor %}
+</section>
+
+<section class="grid g2">
+  <div class="card"><h2>الزوار والمشاهدات</h2><div class="chart"><canvas id="cVisits"></canvas></div></div>
+  <div class="card"><h2>الإيرادات اليومية</h2><div class="chart"><canvas id="cRevenue"></canvas></div></div>
+</section>
+
+<section class="grid g3">
+  <div class="card"><h2>رحلة العميل</h2>
+    <ul class="funnel">{% for f in funnel %}<li><div class="fl"><span>{{ f.label }}</span><b>{{ f.value }}</b></div><div class="bar"><i style="width:{{ f.pct }}%"></i></div></li>{% endfor %}</ul>
+  </div>
+  <div class="card"><h2>حالة الطلبات</h2><div class="chart sm"><canvas id="cStatus"></canvas></div></div>
+  <div class="card"><h2>الأجهزة</h2><div class="chart sm"><canvas id="cDevices"></canvas></div></div>
+</section>
+
+<section class="grid g3">
+  <div class="card"><h2>أكتر الصفحات زيارة</h2>{% include "dashboard/_bars.html" with items=pages key="views" %}</div>
+  <div class="card"><h2>مصادر الزيارات</h2>{% include "dashboard/_bars.html" with items=referrers key="views" %}</div>
+  <div class="card"><h2>الدول</h2>{% include "dashboard/_bars.html" with items=countries key="views" %}</div>
+</section>
+
+<section class="grid g3">
+  <div class="card"><h2>الباقات المبيعة</h2>
+    {% for p in packages_sold %}<div class="row"><span>{{ p.label }}</span><span class="r"><b>{{ p.count }}</b> · {{ p.revenue|floatformat:"0g" }} {{ p.currency }}</span></div><div class="bar"><i style="width:{{ p.pct }}%"></i></div>
+    {% empty %}<p class="muted">مفيش مبيعات في الفترة دي.</p>{% endfor %}
+  </div>
+  <div class="card"><h2>الباقات الأكتر مشاهدة</h2>{% include "dashboard/_bars.html" with items=packages_viewed key="views" %}</div>
+  <div class="card"><h2>المتصفحات</h2>{% include "dashboard/_bars.html" with items=browsers key="views" %}</div>
+</section>
+
+<section class="card">
+  <div class="card-h"><h2>آخر الطلبات</h2><a class="btn sm" href="{% url 'dashboard_orders' %}">كل الطلبات</a></div>
+  <div class="tbl"><table>
+    <thead><tr><th>العميل</th><th>الباقة</th><th>المبلغ</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+    <tbody>{% for o in recent_orders %}<tr onclick="location='{% url 'dashboard_order' o.public_id %}'">
+      <td><b>{{ o.customer_name }}</b><br><small class="muted">{{ o.customer_email }}</small></td>
+      <td>{{ o.package_name }} <small class="muted">{{ o.weeks }}w</small></td>
+      <td>{{ o.amount|floatformat:"0g" }} {{ o.currency }}</td>
+      <td><span class="st {{ o.status|lower }}">{{ o.status|ar_status }}</span></td>
+      <td>{{ o.created_at|date:"d/m H:i" }}</td></tr>
+    {% empty %}<tr><td colspan="5" class="muted c">مفيش طلبات لسه.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+
+{{ series|json_script:"d-series" }}
+{{ devices|json_script:"d-devices" }}
+{{ status_counts|json_script:"d-status" }}
+{% endblock %}
+{% block scripts %}<script src="/js/dashboard-overview.js"></script>{% endblock %}

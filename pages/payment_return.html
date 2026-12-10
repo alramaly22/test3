@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <script src="js/site.js"></script>
+    <title data-i18n="pr.title">تأكيد الدفع</title>
+    <link rel="shortcut icon" href="image/blacklogo.webp" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,800&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/checkout.css">
+</head>
+
+<body class="sp">
+    <header class="sb-header" id="header">
+        <div class="sb-in">
+            <a href="index.html" class="sb-logo" aria-label="Assem Altamimy">
+                <span class="logo-for-dark"><img src="image/whitelogo.webp" alt="Assem Altamimy" onerror="this.replaceWith(document.createTextNode('ASSEM ALTAMIMY'))"></span>
+                <span class="logo-for-light"><img src="image/blacklogo.webp" alt="Assem Altamimy" onerror="this.replaceWith(document.createTextNode('ASSEM ALTAMIMY'))"></span>
+            </a>
+            <nav class="sb-nav" id="sb-nav">
+                <a href="index.html#home" data-i18n="nav.home">الرئيسية</a>
+                <a href="about.html" data-i18n="nav.story">قصتي</a>
+                <a href="index.html#blogs" data-i18n="nav.results">النتائج</a>
+                <a href="index.html#packages" data-i18n="nav.packages">الباقات</a>
+            </nav>
+            <div class="sb-ctrl">
+                <button type="button" class="sb-btn sb-lang" data-lang-toggle data-i18n-attr="aria-label:lang.aria" aria-label="Language"><span data-i18n="lang.btn">EN</span></button>
+                <button type="button" class="sb-btn sb-theme" data-theme-toggle data-i18n-attr="aria-label:theme.aria" aria-label="Theme">
+                    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>
+                </button>
+                <button type="button" class="sb-burger" id="sb-burger" data-i18n-attr="aria-label:menu.aria" aria-label="Menu"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="pr-box">
+        <div class="pr-spin" id="prSpin"></div>
+        <h1 id="prT" data-i18n="pr.checking"></h1>
+        <p id="prS" data-i18n="pr.checking.sub"></p>
+        <div id="prBtns" hidden>
+            <button type="button" class="pr-btn" id="prRetry" data-i18n="pr.retry"></button>
+            <a class="pr-btn line" href="index.html#packages" data-i18n="pr.back"></a>
+        </div>
+    </main>
+
+    <script src="js/lang-common.js"></script>
+    <script src="js/lang-checkout.js"></script>
+    <script>
+    (function () {
+        var id = new URLSearchParams(location.search).get('order') || '';
+        var T = document.getElementById('prT'), S = document.getElementById('prS'),
+            spin = document.getElementById('prSpin'), btns = document.getElementById('prBtns');
+        var tries = 0, MAX = 40, timer = null;   // ~2 minutes at 3s
+        function show(k, sub, done) {
+            T.setAttribute('data-i18n', k); S.setAttribute('data-i18n', sub);
+            I18N.apply(document.querySelector('.pr-box'));
+            if (done) { spin.classList.add('off'); btns.hidden = false; }
+            else { spin.classList.remove('off'); btns.hidden = true; }
+        }
+        function poll() {
+            clearTimeout(timer);
+            if (!/^[0-9a-f-]{36}$/i.test(id)) return show('pr.unknown', 'pr.failed.sub', true);
+            fetch('/api/payments/orders/' + id + '/status/', { credentials: 'same-origin', cache: 'no-store' })
+                .then(function (r) { if (r.status === 404) throw 404; return r.json(); })
+                .then(function (j) {
+                    if (j.status === 'PAID') {
+                        show('pr.paid', 'pr.paid.sub', false);
+                        setTimeout(function () { location.replace(j.form_url); }, 1200);
+                    } else if (j.status === 'FAILED') { show('pr.failed', 'pr.failed.sub', true); }
+                    else if (j.status === 'CANCELLED') { show('pr.cancelled', 'pr.failed.sub', true); }
+                    else if (++tries >= MAX) { show('pr.slow', 'pr.slow.sub', true); }
+                    else { timer = setTimeout(poll, 3000); }
+                })
+                .catch(function (e) {
+                    if (e === 404) return show('pr.unknown', 'pr.failed.sub', true);
+                    if (++tries >= MAX) show('pr.slow', 'pr.slow.sub', true); else timer = setTimeout(poll, 3000);
+                });
+        }
+        document.getElementById('prRetry').addEventListener('click', function () { tries = 0; show('pr.checking', 'pr.checking.sub', false); poll(); });
+        document.addEventListener('DOMContentLoaded', poll);
+    })();
+    </script>
+</body>
+
+</html>

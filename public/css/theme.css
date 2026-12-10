@@ -1,0 +1,193 @@
+/* =====================================================
+   theme.css — design tokens for DARK / LIGHT (loaded LAST)
+   dark  = palette sampled from the "خبرة خاصة في تدريب السيدات" image (bg ~#0a0e12, cyan #04f8fe)
+   light = palette sampled from the "مين هو المدرب؟" mockup (white, sky #add8f1, cyan #0bf8fe)
+   Use the tokens (var(--bg) …) in every new rule — never hard-code colours.
+   ===================================================== */
+:root,
+html[data-theme="dark"] {
+    --bg: #0a0e12;
+    --bg-2: #0e1318;
+    --surface: #12181e;
+    --surface-2: #171e26;
+    --text: #ffffff;
+    --text-2: rgba(255, 255, 255, .84);
+    --text-3: rgba(255, 255, 255, .62);
+    --line: rgba(255, 255, 255, .14);
+    --cyan: #04f8fe;
+    --on-cyan: #04161a;
+    --sky-1: #0e1a24;
+    --sky-2: #12202c;
+    --shadow: 0 14px 34px rgba(0, 0, 0, .5);
+    --glow: rgba(4, 248, 254, .16);
+    color-scheme: dark;
+}
+
+html[data-theme="light"] {
+    --bg: #ffffff;
+    --bg-2: #f6fdff;
+    --surface: #ffffff;
+    --surface-2: #eaf9fb;
+    --text: #0a0c0f;
+    --text-2: #34404a;
+    --text-3: #6b747c;
+    --line: #d5e7eb;
+    --cyan: #0bf8fe;
+    --on-cyan: #04161a;
+    --sky-1: #add8f1;
+    --sky-2: #c5e5f2;
+    --shadow: 0 14px 34px rgba(10, 30, 40, .12);
+    --glow: rgba(11, 248, 254, .22);
+    color-scheme: light;
+}
+
+/* keep the older stylesheets (master.css / landing.css) on the same palette */
+:root {
+    --lp-cyan: var(--cyan);
+    --lp-cyan-d: var(--cyan);
+    --body-color: var(--bg);
+    --container-color: var(--surface);
+    --title-color: var(--text);
+    --text-color: var(--text);
+    --first-color: var(--text);
+    --my-color: var(--cyan);
+    --tt-color: var(--cyan);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+}
+
+/* ============ HEADER (all pages) ============ */
+.sb-header {
+    position: sticky; top: 0; z-index: 60;
+    background: var(--bg);
+    border-bottom: 2px solid var(--glow);
+    box-shadow: 0 2px 14px rgba(0, 0, 0, .12);
+}
+.sb-in { max-width: 1100px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 12px; }
+.sb-logo { flex: none; color: var(--text); font-family: 'Montserrat', sans-serif; font-style: italic; font-weight: 800; font-size: .95rem; direction: ltr; text-decoration: none; }
+.sb-logo img { height: 38px; display: block; }
+.sb-nav { display: flex; gap: 22px; margin-inline-start: auto; font-weight: 700; font-size: .95rem; }
+.sb-nav a { color: var(--text); text-decoration: none; transition: color .2s; }
+.sb-nav a:hover, .sb-nav a.on { color: var(--cyan); }
+html[data-theme="light"] .sb-nav a:hover, html[data-theme="light"] .sb-nav a.on { color: #0aa9b3; }
+.sb-ctrl { display: flex; align-items: center; gap: 8px; }
+.sb-btn {
+    min-width: 38px; height: 38px; padding: 0 12px; border-radius: 999px; cursor: pointer;
+    border: 2px solid var(--cyan); background: transparent; color: var(--text);
+    font: 800 .85rem 'Cairo', sans-serif; display: inline-grid; place-items: center;
+}
+.sb-btn:hover { background: var(--cyan); color: var(--on-cyan); }
+.sb-theme { padding: 0; width: 38px; }
+.sb-theme svg { width: 19px; height: 19px; }
+.i-moon { display: none; }
+html[data-theme="light"] .i-sun { display: none; }
+html[data-theme="light"] .i-moon { display: block; }
+.logo-for-light { display: none; }
+html[data-theme="light"] .logo-for-light { display: inline; }
+html[data-theme="light"] .logo-for-dark { display: none; }
+.sb-burger { display: none; width: 38px; height: 38px; border: 0; background: none; cursor: pointer; flex-direction: column; justify-content: center; gap: 5px; padding: 8px; }
+.sb-burger span { display: block; height: 2.5px; border-radius: 2px; background: var(--text); }
+@media (max-width: 720px) {
+    .sb-ctrl { margin-inline-start: auto; }
+    .sb-burger { display: flex; }
+    .sb-nav { display: none; position: absolute; top: 100%; inset-inline: 0; flex-direction: column; gap: 16px; padding: 18px 22px; background: var(--bg); border-bottom: 2px solid var(--glow); margin: 0; }
+    .sb-header.open .sb-nav { display: flex; }}
+
+/* ============ BASE SURFACES ============ */
+.main, .main > section { background-color: var(--bg); }
+.main { background-image: none; }
+.lp-hero-in { padding-top: 36px; }
+html[dir="ltr"] .lp-urgency::after { transform: scaleX(-1); }
+
+/* ============ RESULTS ============ */
+.lp-trans { background: radial-gradient(70% 50% at 50% 0%, var(--surface), transparent 70%), var(--bg-2); }
+.lp-trans h2 { color: var(--text); }
+.lp-tsub, .lp-trans .lp-tsub { color: var(--text-2); }
+.lp-brandmark span { color: var(--text); }
+.lp-tcard-in, .lp-tpair { background: var(--surface); }
+.lp-trans .lp-dots .swiper-pagination-bullet { background: var(--line); }
+.lp-trans .lp-dots .swiper-pagination-bullet-active { background: var(--cyan); }
+.lp-tname span i { font-style: normal; color: inherit; }
+
+/* ============ SYSTEM ============ */
+.lp-sys { background: radial-gradient(60% 45% at 50% 0%, var(--glow), transparent 70%), var(--bg-2); color: var(--text); }
+.lp-sys h2 { color: var(--text); }
+.lp-sys-sub { color: var(--text-2); }
+.lp-sys-in { background: var(--surface); border-color: var(--line); }
+.lp-sys-card:nth-child(even) .lp-sys-in h3 { color: var(--text); }
+html[data-theme="light"] .lp-sys-card:nth-child(even) .lp-sys-in svg { stroke: var(--text); }
+.lp-sys-card:nth-child(odd) .lp-sys-in { background: linear-gradient(145deg, var(--cyan), #6df6fa); }
+.lp-sys-card:nth-child(odd) .lp-sys-in h3, .lp-sys-card:nth-child(odd) .lp-sys-in p { color: var(--on-cyan); }
+
+/* ============ ABOUT (short) ============ */
+.ab { background: var(--bg); color: var(--text); }
+.ab-title, .ab-title span, .ab-lead { color: var(--text); }
+.ab-name { color: var(--cyan); }
+html[data-theme="light"] .ab-name, html[data-theme="light"] .st-wrap h2, html[data-theme="light"] .st-kicker { color: #0cc9ce; }
+.ab-text { color: var(--text-2); }
+.ab-cert { background: var(--surface-2); }
+.ab-cert b { color: var(--text); }
+.ab-cert span { color: var(--text-2); }
+.ab-sign { color: var(--text-3); }
+.ab-btn span { color: inherit; }
+html[dir="ltr"] .ab-btn svg { transform: scaleX(-1); }
+
+
+/* ============ OLD SECTIONS (services / testimonials / footer) ============ */
+.services, .containerclient, .plll, .footer { background: var(--bg); color: var(--text); }
+.section__title, .services__title, .footer__title { color: var(--text); }
+.services__card { background: var(--surface); border: 1px solid var(--line); color: var(--text); }
+.services__icon { color: var(--cyan); }
+.services__description, .footer__Description, .footer__link, .testimonial-text p, .user-text span { color: var(--text-2); }
+.footer__link:hover { color: var(--cyan); }
+.footer__logo img { height: 44px; }
+.pricing__button { background: var(--cyan); color: var(--on-cyan); }
+.footer__copy, .footer__copy a { color: var(--text-3); }
+.footer__socail-link { color: var(--text); }
+
+/* ============ SUB PAGES ============ */
+.sp { background: var(--bg); color: var(--text); }
+.st-wrap p { color: var(--text-2); }
+.st-certs li { background: var(--surface-2); color: var(--text); }
+.st-women, .st-cta { background: #0b0d10; }
+html[data-theme="dark"] .st-cta { background: var(--bg-2); border-block: 1px solid var(--line); }
+.st-photo img { border-color: var(--cyan); }
+.sb-foot { background: var(--bg-2); color: var(--text-3); border-top: 1px solid var(--line); }
+.pd h1, .pd-list li p { color: var(--text); }
+.pd-top > svg, .pd-ic svg, .pd-gift-t svg { stroke: var(--text); }
+.pd-pill { background: #0b0d10; color: #fff; }
+html[data-theme="dark"] .pd-pill { background: var(--surface); }
+.pd-ic { background: var(--bg); }
+.pd-gift { background: var(--surface-2); }
+.pd-gift-t { color: var(--on-cyan); }
+.pd-gift-t svg { stroke: var(--on-cyan); }
+html[data-theme="dark"] .pd-gift b { color: var(--cyan); }
+.pd-weeks, .pd-price-line, .pd-back { color: var(--text-3) !important; }
+.pd-price-line { margin-top: 4px; font-weight: 900; font-size: 1.6rem; color: var(--cyan) !important; text-align: center; }
+html[data-theme="dark"] .pd-cta { background: var(--surface); }
+.pd-cta span { color: inherit; }
+html[dir="ltr"] .pd-cta svg, html[dir="ltr"] .st-btn svg { transform: scaleX(-1); }
+
+/* ============ FIXES ============ */
+
+.services, .services *, .containerclient, .containerclient *, .plll, .footer, .footer *, .section__title { font-family: 'Cairo', sans-serif; }
+.services__card .services__description { line-height: 1.7; }
+.footer__logo { color: var(--text); font-family: 'Montserrat', sans-serif; font-style: italic; font-weight: 800; }
+.testimonial-text .user-text { color: var(--text-2); }
+.testimonial-text .user-text.active-text { background: var(--surface); }
+
+/* ============ ABOUT PHOTO: sky blue from the light mockup ============ */
+.ab-photo { background: linear-gradient(180deg, var(--sky-1), var(--sky-2)); }
+
+.pd-intro { margin: 18px auto 0; max-width: 460px; text-align: center; font-weight: 600; font-size: 1.05rem; line-height: 1.9; color: var(--text-2); }
+.pd-list li p b { color: var(--text); }
+html[data-theme="dark"] .pd-list li p b { color: var(--cyan); }

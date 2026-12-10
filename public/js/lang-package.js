@@ -1,0 +1,81 @@
+(function(){var D=window.I18N_DICT=window.I18N_DICT||{ar:{},en:{}};
+Object.assign(D.ar,{
+ "pd.title": "تفاصيل الباقة | الكابتن عاصم التميمي",
+ "pd.h1": "ما الذي ستحصل عليه عند <em>الاشتراك؟</em>",
+ "pd.gift": "هدية مع الباقة",
+ "pd.cta": "اشترك الآن",
+ "pd.dur": "مدة الباقة:",
+ "pd.price": "السعر:",
+ "pd.gold.t": "الباقة <em>الذهبية</em>",
+ "pd.nutrition.t": "باقة <em>التغذية</em> فقط",
+ "pd.training.t": "باقة <em>التمرين</em> فقط",
+ "pd.gold.i1": "خطة غذائية مصممة لك بناءً على هدفك واحتياجاتك وإمكانياتك وتفضيلاتك",
+ "pd.gold.i2": "فيديوهات لوصفات أكل مصورة عشان تستمتع وإنت بتوصل لهدفك",
+ "pd.gold.i3": "خطط تدريبية من (البيت أو الجيم) مصممة وفقًا لمستواك وهدفك وتحت إشراف دكتور علاج طبيعي",
+ "pd.gold.i4": "نظام مقترح للمكملات لو حبيت تستخدمها",
+ "pd.gold.i5": "رد على رسائل الواتساب في خلال 24 ساعة",
+ "pd.gold.i6": "كتب إلكترونية وفيديوهات حصرية تساعدك توصل لهدفك بوعي",
+ "pd.gold.i7": "متابعة معايا شخصيًا (مافيش تيم مساعد)",
+ "pd.gold.g1": "كتاب الوصفات فيه أكتر من <b>100</b> وصفة صحية",
+ "pd.gold.g2": "تطبيق تبديل الأكل، ومن خلاله تقدر تستبدل الأكل اللي في النظام بأي أكل إنت عايزه",
+ "pd.nutrition.i1": "خطة تغذية مخصصة بالكامل لهدفك، احتياجاتك وروتين يومك.",
+ "pd.nutrition.i2": "متابعة أسبوعية وتحديثات مستمرة على خطة التغذية حسب تقدمك.",
+ "pd.nutrition.i3": "خطة مكملات غذائية مفصلة ومناسبة لهدفك.",
+ "pd.nutrition.i4": "فيديوهات لوصفات أكل مصورة عشان تستمتع وإنت بتوصل لهدفك.",
+ "pd.nutrition.g1": "كتاب وصفات يضم أكثر من <b>100</b> وصفة صحية.",
+ "pd.nutrition.g2": "تطبيق تبديل الأكل، تقدر من خلاله تستبدل أي وجبة في نظامك بأكل تاني يناسبك.",
+ "pd.training.i1": "خطة تمرين مخصصة ليك حسب هدفك ومستواك، سواء في الجيم أو البيت.",
+ "pd.training.i2": "فيديوهات تعليمية للتمارين علشان تعرف الأداء الصحيح لكل تمرين.",
+ "pd.training.i3": "متابعة أسبوعية ونصايح مستمرة لتطوير أدائك.",
+ "pd.training.i4": "تمارين استرخاء بعد التمرين وتمارين الكارديو."
+});
+Object.assign(D.en,{
+ "pd.title": "Package Details | Captain Assem Altamimy",
+ "pd.h1": "What you get when you <em>subscribe</em>",
+ "pd.gift": "Free with the package",
+ "pd.cta": "Subscribe now",
+ "pd.dur": "Package length:",
+ "pd.price": "Price:",
+ "pd.gold.t": "The <em>Golden</em> Package",
+ "pd.nutrition.t": "<em>Nutrition</em> Package Only",
+ "pd.training.t": "<em>Training</em> Package Only",
+ "pd.gold.i1": "A nutrition plan built around your goal, needs, resources and preferences",
+ "pd.gold.i2": "recipe videos so you enjoy eating while you reach your goal",
+ "pd.gold.i3": "training plans (home or gym) designed for your level and goal, under the supervision of a physical therapist",
+ "pd.gold.i4": "A suggested supplement system if you want to use supplements",
+ "pd.gold.i5": "Replies to your WhatsApp messages within 24 hours",
+ "pd.gold.i6": "e-books and exclusive videos that help you reach your goal with awareness",
+ "pd.gold.i7": "Personal follow-up with me (no assistant team)",
+ "pd.gold.g1": "A recipe book with more than <b>100</b> healthy recipes",
+ "pd.gold.g2": "A food-swap app that lets you replace any meal in your plan with the food you like",
+ "pd.nutrition.i1": "A fully customized nutrition plan for your goal, needs and daily routine.",
+ "pd.nutrition.i2": "Weekly follow-up and ongoing updates to your nutrition plan based on your progress.",
+ "pd.nutrition.i3": "A detailed supplement plan that suits your goal.",
+ "pd.nutrition.i4": "Recipe videos so you enjoy eating while you reach your goal.",
+ "pd.nutrition.g1": "A recipe book with more than <b>100</b> healthy recipes.",
+ "pd.nutrition.g2": "A food-swap app that lets you replace any meal in your plan with another that suits you.",
+ "pd.training.i1": "A training plan made for you based on your goal and level, at the gym or at home.",
+ "pd.training.i2": "Instructional exercise videos so you know the correct form for every exercise.",
+ "pd.training.i3": "Weekly follow-up and ongoing tips to improve your performance.",
+ "pd.training.i4": "Post-workout stretching and cardio routines."
+});})();
+
+(function(){var D=window.I18N_DICT=window.I18N_DICT||{ar:{},en:{}};
+Object.assign(D.ar,{
+ "pd.vip.t": "باقة <em>VIP</em>",
+ "pd.vip.intro": "باقة VIP مناسبة ليك لو محتاج متابعة أقرب، وتواصل مستمر، واهتمام أكبر بتفاصيل رحلتك لتحقيق هدفك.",
+ "pd.vip.h1": "تشمل جميع مميزات الباقة الذهبية، <em>بالإضافة إلى:</em>",
+ "pd.vip.i1": "<b>متابعة يومية:</b> متابعة مستمرة لالتزامك بالتغذية والتمرين، ومراجعة تقدمك ومساعدتك في تخطي أي تحديات تواجهك.",
+ "pd.vip.i2": "<b>أولوية في الرد:</b> أولوية في التواصل والرد على استفساراتك لضمان حصولك على الدعم وقت احتياجك.",
+ "pd.vip.i3": "<b>جلسات استشارة خاصة 1:1:</b> مكالمات صوتية أو فيديو لمناقشة تقدمك والإجابة عن استفساراتك عند الحاجة.",
+ "pd.vip.i4": "<b>تجميد الاشتراك:</b> إمكانية تجميد اشتراكك لمدة تصل إلى 30 يومًا إذا احتجت إلى التوقف مؤقتًا."
+});
+Object.assign(D.en,{
+ "pd.vip.t": "<em>VIP</em> Package",
+ "pd.vip.intro": "The VIP package is for you if you need closer follow-up, continuous communication, and more attention to the details of your journey to your goal.",
+ "pd.vip.h1": "Includes everything in the Golden package, <em>plus:</em>",
+ "pd.vip.i1": "<b>Daily follow-up:</b> ongoing check-ins on your nutrition and training commitment, reviewing your progress and helping you get past any challenges.",
+ "pd.vip.i2": "<b>Priority replies:</b> priority in communication and answers to your questions so you get support when you need it.",
+ "pd.vip.i3": "<b>Private 1:1 consultation sessions:</b> voice or video calls to discuss your progress and answer your questions when needed.",
+ "pd.vip.i4": "<b>Subscription freeze:</b> you can freeze your subscription for up to 30 days if you need a temporary break."
+});})();

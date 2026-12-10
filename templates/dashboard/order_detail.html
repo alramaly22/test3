@@ -1,0 +1,36 @@
+{% extends "dashboard/base.html" %}
+{% block title %}طلب {{ o.customer_name }}{% endblock %}
+{% block h1 %}تفاصيل الطلب{% endblock %}
+{% block topright %}<a class="btn sm" href="{% url 'dashboard_orders' %}">← الطلبات</a><a class="btn sm" href="/admin/payments/order/{{ o.pk }}/change/">في الأدمن</a>{% endblock %}
+{% block content %}
+<section class="grid g2">
+  <div class="card"><h2>العميل</h2>
+    <dl class="kv">
+      <dt>الاسم</dt><dd>{{ o.customer_name }}</dd>
+      <dt>الإيميل</dt><dd dir="ltr"><a href="mailto:{{ o.customer_email }}">{{ o.customer_email }}</a></dd>
+      <dt>الموبايل</dt><dd dir="ltr">{{ o.customer_phone }}{% if wa %} <a class="btn sm wa" href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">واتساب</a>{% endif %}</dd>
+    </dl>
+  </div>
+  <div class="card"><h2>الدفع</h2>
+    <dl class="kv">
+      <dt>الحالة</dt><dd><span class="st {{ o.status|lower }}">{{ status_label }}</span></dd>
+      <dt>الباقة</dt><dd>{{ o.package_name }} · {{ o.weeks }} أسبوع</dd>
+      <dt>المبلغ</dt><dd><b>{{ o.amount|floatformat:"2g" }} {{ o.currency }}</b></dd>
+      <dt>أُنشئ</dt><dd>{{ o.created_at|date:"d/m/Y H:i" }}</dd>
+      <dt>تم الدفع</dt><dd>{% if o.paid_at %}{{ o.paid_at|date:"d/m/Y H:i" }}{% else %}—{% endif %}</dd>
+      <dt>رقم الفاتورة</dt><dd dir="ltr">{{ o.gateway_invoice_id|default:"—" }}</dd>
+      <dt>رقم الطلب</dt><dd dir="ltr"><small>{{ o.public_id }}</small></dd>
+      {% if o.gateway_error %}<dt>ملاحظة</dt><dd class="warn">{{ o.gateway_error }}</dd>{% endif %}
+    </dl>
+  </div>
+</section>
+<section class="card"><h2>إجابات الفورم</h2>
+  {% if sub %}<p class="muted">اتحفظت {{ sub.created_at|date:"d/m/Y H:i" }}{% if sub.updated_at != sub.created_at %} · آخر تعديل {{ sub.updated_at|date:"d/m/Y H:i" }}{% endif %}</p>
+  <dl class="kv answers">{% for k, v in answers %}<dt>{{ k }}</dt><dd>{{ v|default:"—" }}</dd>{% endfor %}</dl>
+  {% else %}<p class="muted">{% if o.status == "PAID" %}العميل دفع ولسه ماملاش الفورم.{% else %}الفورم بيتفتح بعد تأكيد الدفع.{% endif %}</p>{% endif %}
+</section>
+{% if events %}<section class="card"><h2>سجل الـ Webhooks</h2>
+  <div class="tbl"><table><thead><tr><th>الوقت</th><th>النوع</th><th>التوقيع</th><th>تمت المعالجة</th><th>ملاحظة</th></tr></thead><tbody>
+  {% for e in events %}<tr><td>{{ e.received_at|date:"d/m H:i:s" }}</td><td>{{ e.event_type }}</td><td>{{ e.signature_valid|yesno:"✔,✘" }}</td><td>{{ e.processed|yesno:"✔,✘" }}</td><td class="muted">{{ e.note }}</td></tr>{% endfor %}
+  </tbody></table></div></section>{% endif %}
+{% endblock %}

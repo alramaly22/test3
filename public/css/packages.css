@@ -1,0 +1,111 @@
+/* =====================================================
+   packages.css — package cards of the home page (loaded after theme.css)
+   Card = photo + dark overlay, icon, title, "type | weeks", price (old crossed out), "save X",
+   tagline, button.  Gold = most-sold (cyan frame + badge), VIP = Premium badge.
+   ===================================================== */
+.pk {
+    --pk-title: #0b72c4;
+    --pk-ink: #1d2a35;
+    --pk-tab-line: #8fcbee;
+    background: var(--bg);
+    font-family: 'Cairo', sans-serif;
+    text-align: center;
+    padding: 56px 16px 64px;
+}
+html[data-theme="dark"] .pk { --pk-title: #fff; --pk-ink: rgba(255, 255, 255, .8); --pk-tab-line: rgba(4, 248, 254, .45); background: var(--bg-2); }
+
+.pk-title { font-weight: 900; font-size: clamp(2rem, 8vw, 2.9rem); line-height: 1.3; color: var(--pk-title); }
+.pk-sub { margin-top: 4px; font-weight: 600; font-size: clamp(1rem, 3.8vw, 1.2rem); color: var(--pk-ink); }
+.pk-rule { width: 120px; height: 5px; border-radius: 4px; margin: 18px auto 0; background: var(--cyan); }
+
+.pk-toggle { display: flex; justify-content: center; gap: 14px; margin: 28px 0 26px; }
+.pk-tab {
+    font: 800 1.1rem 'Cairo', sans-serif; min-width: 128px; padding: 9px 22px; border-radius: 999px;
+    border: 2px solid var(--pk-tab-line); background: var(--surface); color: var(--text); cursor: pointer;
+    transition: background .25s, color .25s, border-color .25s, transform .2s;
+}
+.pk-tab:hover { transform: translateY(-1px); }
+.pk-tab.active { background: #0bc3dc; border-color: #0bc3dc; color: #fff; box-shadow: 0 8px 20px rgba(11, 195, 220, .32); }
+html[data-theme="dark"] .pk-tab.active { background: var(--cyan); border-color: var(--cyan); color: var(--on-cyan); }
+
+.pk-list { max-width: 440px; margin: 0 auto; display: grid; gap: 18px; }
+
+.pk-card {
+    position: relative; overflow: hidden; isolation: isolate; border-radius: 24px; padding: 24px 18px 22px;
+    color: #fff; background: #0b1218 center / cover no-repeat; border: 2px solid rgba(255, 255, 255, .06);
+    box-shadow: 0 14px 34px rgba(8, 20, 30, .28); display: flex; flex-direction: column; align-items: center;
+    text-align: center; transition: transform .3s, box-shadow .3s;
+}
+.pk-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(8, 20, 30, .36); }
+.pk-nutri { background-image: linear-gradient(rgba(8, 12, 16, .6), rgba(8, 12, 16, .82)), url('../image/pkg-nutrition.jpg'); }
+.pk-train { background-image: linear-gradient(rgba(8, 12, 16, .6), rgba(8, 12, 16, .82)), url('../image/pkg-training.jpg'); }
+.pk-gold  { background-image: linear-gradient(rgba(8, 16, 24, .55), rgba(8, 16, 24, .82)), url('../image/pkg-gold.jpg'); }
+.pk-vip   { background-image: linear-gradient(rgba(8, 12, 16, .55), rgba(8, 12, 16, .84)), url('../image/pkg-vip.jpg'), url('../image/pkg-gold.jpg'); }
+.pk-gold {
+    border: 3px solid var(--cyan);
+    box-shadow: 0 0 0 4px rgba(4, 248, 254, .16), 0 0 30px rgba(4, 248, 254, .35), 0 14px 34px rgba(8, 20, 30, .3);
+}
+
+/* badges (top corner: left in Arabic, right in English) */
+.pk-badge {
+    position: absolute; top: 14px; inset-inline-end: 14px; display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 13px; border-radius: 999px; font-weight: 800; font-size: .9rem; line-height: 1.5; color: #04161a;
+}
+.pk-badge svg { width: 16px; height: 16px; flex: none; }
+.pk-hot { background: var(--cyan); }
+.pk-hot svg { fill: #04161a; }
+.pk-prem { background: #b6f3fb; font-family: 'Cairo', sans-serif; }
+.pk-prem svg { fill: none; stroke: #04161a; stroke-width: 2; stroke-linejoin: round; }
+
+.pk-ico { width: 52px; height: 52px; margin-top: 2px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.pk-gold .pk-ico { stroke: var(--cyan); }
+.pk-ico .dot { fill: var(--cyan); stroke: var(--cyan); stroke-width: 1; }
+
+.pk-card h3 { margin-top: 4px; font-weight: 900; font-size: 1.9rem; line-height: 1.35; color: #fff; }
+.pk-vip h3 { font-size: 2.3rem; letter-spacing: 1px; line-height: 1.2; }
+.pk-meta { margin-top: 2px; font-weight: 600; font-size: 1.05rem; line-height: 1.6; color: rgba(255, 255, 255, .92); }
+.pk-meta span, .pk-tag { color: inherit; }
+
+.pk-prices { margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.pk-old {
+    padding: 4px 14px; border-radius: 10px; background: rgba(255, 255, 255, .16); color: rgba(255, 255, 255, .78);
+    font-weight: 700; font-size: 1.15rem; text-decoration: line-through; text-decoration-thickness: 2px; direction: ltr;
+}
+.pk-price {
+    padding: 3px 18px; border-radius: 12px; background: #05131b; color: var(--cyan); direction: ltr;
+    font-weight: 900; font-size: 1.75rem; line-height: 1.45; font-variant-numeric: tabular-nums;
+}
+.pk-save {
+    margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; color: var(--cyan); font-weight: 800; font-size: 1.05rem;
+}
+.pk-save > span {
+    padding: 3px 18px; border-radius: 999px; border: 2px solid var(--cyan); background: rgba(4, 248, 254, .08); direction: ltr;
+}
+.pk-save svg { width: 14px; height: 22px; fill: none; stroke: var(--cyan); stroke-width: 2.4; stroke-linecap: round; }
+.pk-save svg:last-child { transform: scaleX(-1); }
+
+.pk-tag { margin-top: 12px; font-weight: 600; font-size: 1.08rem; line-height: 1.6; color: rgba(255, 255, 255, .94); }
+
+.pk-btn {
+    margin-top: 16px; display: inline-flex; align-items: center; justify-content: center; min-width: 210px;
+    padding: 9px 26px; border-radius: 999px; border: 2px solid var(--cyan); background: rgba(5, 14, 20, .88);
+    color: #fff; font-weight: 800; font-size: 1.05rem; transition: transform .25s, background .25s, color .25s;
+}
+.pk-btn span { color: inherit; }
+.pk-btn:hover { transform: translateY(-2px); background: var(--cyan); color: #04161a; }
+.pk-gold .pk-btn { background: var(--cyan); color: #04161a; }
+.pk-gold .pk-btn:hover { background: #fff; border-color: #fff; }
+
+@media (min-width: 900px) {
+    .pk-list { max-width: 1060px; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+    .pk-list.pk-four { max-width: 900px; grid-template-columns: repeat(2, 1fr); }
+    .pk-card { padding: 34px 20px 28px; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .pk-card, .pk-tab, .pk-btn { transition: none; } .pk-card:hover { transform: none; } }
+
+/* keep card text colours in both themes (global span/p rules of the light theme must not leak in) */
+.pk .pk-card .pk-save, .pk .pk-card .pk-save > span { color: var(--cyan); }
+.pk .pk-card .pk-meta, .pk .pk-card .pk-meta span, .pk .pk-card .pk-tag { color: rgba(255, 255, 255, .94); }
+.pk .pk-card .pk-badge, .pk .pk-card .pk-badge span { color: #04161a; }
+.pk .pk-card .pk-btn, .pk .pk-card .pk-btn span { color: #fff; }
+.pk .pk-card .pk-btn:hover, .pk .pk-card.pk-gold .pk-btn, .pk .pk-card.pk-gold .pk-btn span { color: #04161a; }

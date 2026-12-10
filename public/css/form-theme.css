@@ -1,0 +1,56 @@
+/* =====================================================
+   form-theme.css — brings form.html / form2.html onto the
+   site tokens (theme.css) so dark / light match the rest of
+   the site. Loaded LAST on the form pages.
+   ===================================================== */
+html { background: var(--bg); }
+body {
+    background: var(--bg) !important;
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+}
+.sb-header { position: sticky; top: 0; left: 0; width: 100%; z-index: 2000; background: var(--bg); }
+h3, .fs-subtitle { color: var(--text); }
+
+/* "Get Start" button */
+.button { background: var(--cyan); color: var(--on-cyan); border: 0; font-family: 'Cairo', sans-serif; margin-top: 56px; border-radius: 999px; }
+.button:hover { box-shadow: 0 12px 28px var(--glow); }
+
+/* card */
+#msform fieldset { background: var(--surface); color: var(--text); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.fs-title { color: var(--cyan); font-family: 'Cairo', sans-serif; }
+html[data-theme="light"] .fs-title { color: #0aa9b3; }
+#msform label, #msform .lab, form .checkbox label { color: var(--text); }
+.help-block { color: var(--text-3); }
+
+/* inputs */
+form input[type="text"], form input[type="number"], form input[type="email"], form textarea {
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--line);
+}
+form input::placeholder, form textarea::placeholder { color: var(--text-3); }
+form input:focus, form textarea:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px var(--glow); }
+input[type="radio"], input[type="checkbox"] { accent-color: var(--cyan); }
+
+/* buttons */
+#msform .action-button { background: var(--cyan); color: var(--on-cyan); font-family: 'Cairo', sans-serif; }
+#msform .action-button:hover, #msform .action-button:focus { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--cyan); }
+
+/* progress */
+#progressbar { direction: ltr; }
+#progressbar li:before { background: var(--line); color: var(--text-3); }
+#progressbar li:after { background: var(--line); }
+#progressbar li.active:before, #progressbar li.active:after { background: var(--cyan); }
+
+/* range sliders (kept LTR: the thumb is positioned with JS `left`) */
+.range, .range__content { direction: ltr; }
+.range { background: var(--surface-2); box-shadow: none; border: 1px solid var(--line); }
+.range__slider { background: var(--bg-2); box-shadow: none; }
+.range__slider-line { background: var(--cyan); }
+.range__thumb { background: var(--cyan); box-shadow: 0 0 12px var(--glow); }
+.range__value { background: var(--cyan); }
+.range__value-number { color: var(--on-cyan); }
+
+/* keep text direction natural for Arabic */
+html[dir="rtl"] #msform { text-align: center; }
+html[dir="rtl"] .lab, html[dir="rtl"] #msform label { text-align: start; }

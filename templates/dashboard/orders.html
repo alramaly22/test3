@@ -1,0 +1,35 @@
+{% extends "dashboard/base.html" %}{% load dash %}
+{% block title %}الطلبات{% endblock %}
+{% block h1 %}الطلبات والعملاء{% endblock %}
+{% block topright %}<a class="btn sm" href="?{% if keep %}{{ keep }}&{% endif %}export=csv">تصدير CSV</a>{% endblock %}
+{% block content %}
+<div class="tabs">
+  <a href="?{% if package %}package={{ package }}&{% endif %}{% if q %}q={{ q|urlencode }}{% endif %}" class="{% if not status %}on{% endif %}">الكل</a>
+  {% for k, label in statuses.items %}<a href="?status={{ k }}{% if package %}&package={{ package }}{% endif %}{% if q %}&q={{ q|urlencode }}{% endif %}" class="{% if status == k %}on{% endif %}">{{ label }}</a>{% endfor %}
+</div>
+<form class="filters card" method="get">
+  {% if status %}<input type="hidden" name="status" value="{{ status }}">{% endif %}
+  <input type="search" name="q" value="{{ q }}" placeholder="ابحث بالاسم / الإيميل / الموبايل / رقم الفاتورة">
+  <select name="package"><option value="">كل الباقات</option>{% for code, label in package_codes %}<option value="{{ code }}" {% if package == code %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  <button class="btn" type="submit">بحث</button>
+</form>
+<section class="card">
+  <div class="tbl"><table>
+    <thead><tr><th>العميل</th><th>الباقة</th><th>المبلغ</th><th>الحالة</th><th>الفورم</th><th>التاريخ</th><th></th></tr></thead>
+    <tbody>{% for r in rows %}{% with o=r.o %}<tr onclick="if(!event.target.closest('a'))location='{% url 'dashboard_order' o.public_id %}'">
+      <td><b>{{ o.customer_name }}</b><br><small class="muted" dir="ltr">{{ o.customer_email }}</small></td>
+      <td>{{ o.package_name }} <small class="muted">{{ o.weeks }}w</small></td>
+      <td>{{ o.amount|floatformat:"0g" }} {{ o.currency }}</td>
+      <td><span class="st {{ o.status|lower }}">{{ o.status|ar_status }}</span></td>
+      <td>{% if r.has_form %}<span class="st paid">تم</span>{% elif o.status == "PAID" %}<span class="st pending">لسه</span>{% else %}<span class="muted">—</span>{% endif %}</td>
+      <td>{{ o.created_at|date:"d/m/Y H:i" }}</td>
+      <td>{% if r.wa %}<a class="btn sm wa" href="https://wa.me/{{ r.wa }}" target="_blank" rel="noopener">واتساب</a>{% endif %}</td></tr>{% endwith %}
+    {% empty %}<tr><td colspan="7" class="muted c">مفيش طلبات مطابقة.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% if page.paginator.num_pages > 1 %}<div class="pager">
+    {% if page.has_previous %}<a class="btn sm" href="?{% if keep %}{{ keep }}&{% endif %}page={{ page.previous_page_number }}">السابق</a>{% endif %}
+    <span class="muted">صفحة {{ page.number }} من {{ page.paginator.num_pages }} · {{ page.paginator.count }} طلب</span>
+    {% if page.has_next %}<a class="btn sm" href="?{% if keep %}{{ keep }}&{% endif %}page={{ page.next_page_number }}">التالي</a>{% endif %}
+  </div>{% endif %}
+</section>
+{% endblock %}

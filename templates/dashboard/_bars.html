@@ -1,0 +1,1 @@
+{% for i in items %}<div class="row"><span>{{ i.label }}</span><span class="r"><b>{{ i.views }}</b></span></div><div class="bar"><i style="width:{{ i.pct }}%"></i></div>{% empty %}<p class="muted">لا توجد بيانات بعد.</p>{% endfor %}

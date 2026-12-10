@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="js/site.js"></script>
+    <link rel="shortcut icon" href="image/blacklogo.webp" type="image/x-icon">
+    <meta name="description" content="Assem Altamimy is a certified fitness trainer and nutrition expert. Custom training and nutrition plans with real follow-up. | عاصم التميمي مدرب لياقة وأخصائي تغذية معتمد.">
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Assem Altamimy" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,800&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/master.css">
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/packages.css">
+    <title data-i18n="home.title">الكابتن عاصم التميمي | مدرب لياقة وتغذية</title>
+</head>
+
+<body>
+
+    <!--==================== HEADER ====================-->
+    <header class="sb-header" id="header">
+        <div class="sb-in">
+            <a href="index.html" class="sb-logo" aria-label="Assem Altamimy">
+                <span class="logo-for-dark"><img src="image/whitelogo.webp" alt="Assem Altamimy" onerror="this.replaceWith(document.createTextNode('ASSEM ALTAMIMY'))"></span>
+                <span class="logo-for-light"><img src="image/blacklogo.webp" alt="Assem Altamimy" onerror="this.replaceWith(document.createTextNode('ASSEM ALTAMIMY'))"></span>
+            </a>
+            <nav class="sb-nav" id="sb-nav">
+                <a href="index.html#home" data-i18n="nav.home">الرئيسية</a>
+                <a href="about.html" data-i18n="nav.story">قصتي</a>
+                <a href="index.html#blogs" data-i18n="nav.results">النتائج</a>
+                <a href="index.html#packages" data-i18n="nav.packages">الباقات</a>
+            </nav>
+            <div class="sb-ctrl">
+                <button type="button" class="sb-btn sb-lang" data-lang-toggle data-i18n-attr="aria-label:lang.aria" aria-label="Language"><span data-i18n="lang.btn">EN</span></button>
+                <button type="button" class="sb-btn sb-theme" data-theme-toggle data-i18n-attr="aria-label:theme.aria" aria-label="Theme">
+                    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>
+                </button>
+                <button type="button" class="sb-burger" id="sb-burger" data-i18n-attr="aria-label:menu.aria" aria-label="Menu"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <!--==================== MAIN ====================-->
+    <main class="main">
+        <!--==================== HOME / HERO ====================-->
+        <section class="lp-hero" id="home">
+            <div class="lp-hero-in">
+                <h1 data-i18n="hero.h1" data-i18n-html></h1>
+                <p class="lp-sub" data-i18n="hero.sub" data-i18n-html></p>
+                <div class="lp-photo">
+                    <img src="image/landing-hero.webp" alt="Assem Altamimy" width="680" height="718" fetchpriority="high">
+                </div>
+                <div class="lp-cta-wrap">
+                    <a href="index.html#packages" class="lp-cta">
+                        <span data-i18n="hero.cta">ابدأ دلوقتي</span>
+                        <svg viewBox="0 0 44 30" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h37M28 3l12 12-12 12" /></svg>
+                    </a>
+                    <p class="lp-urgency" data-i18n="hero.urgency"></p>
+                </div>
+                <div class="lp-feats">
+                    <div class="lp-feat">
+                        <svg viewBox="0 0 50 50" aria-hidden="true"><path d="M9 28v-4a16 16 0 0 1 32 0v4" /><rect x="6" y="26" width="7" height="12" rx="3" /><rect x="37" y="26" width="7" height="12" rx="3" /><path d="M41 38c0 5-5 7-12 7" /><circle cx="27" cy="45" r="2" /></svg>
+                        <span data-i18n="hero.f1" data-i18n-html></span>
+                    </div>
+                    <div class="lp-feat">
+                        <svg viewBox="0 0 50 50" aria-hidden="true"><path d="M40 22a15 15 0 0 0-27-6" /><path d="M13 8v9h9" /><path d="M10 28a15 15 0 0 0 27 6" /><path d="M37 42v-9h-9" /></svg>
+                        <span data-i18n="hero.f2" data-i18n-html></span>
+                    </div>
+                    <div class="lp-feat">
+                        <svg viewBox="0 0 50 50" aria-hidden="true"><path d="M15 28c-5-1-8-5-7-9s5-7 9-6c2-5 11-6 14-1 5-2 10 2 9 7-1 4-4 6-8 6" /><path d="M15 28v13a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V28" /><path d="M15 36h20" /></svg>
+                        <span data-i18n="hero.f3" data-i18n-html></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--==================== TRANSFORMATIONS ====================-->
+        <section class="lp-trans" id="blogs">
+            <div class="lp-brandmark">
+                <img src="image/coach-logo.png" alt="Assem Altamimy" onerror="this.outerHTML='<span>Assem<br>Altamimy</span>'">
+            </div>
+            <h2 data-i18n="trans.h2" data-i18n-html></h2>
+            <p class="lp-tsub" data-i18n="trans.sub" data-i18n-html></p>
+            <div class="swiper lp-tslider" id="lpTrans">
+                <div class="swiper-wrapper" id="lpTransWrap"></div>
+            </div>
+            <div class="swiper-pagination lp-dots" id="lpTransDots"></div>
+        </section>
+
+        <!--==================== SYSTEM ====================-->
+        <section class="lp-sys" id="system">
+            <h2 data-i18n="sys.h2" data-i18n-html></h2>
+            <div class="lp-sys-rule"></div>
+            <p class="lp-sys-sub" data-i18n="sys.sub"></p>
+            <div class="lp-sys-grid">
+                <article class="lp-sys-card"><div class="lp-sys-in">
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 20v24M44 20v24M20 32h24M12 25v14M52 25v14M6 29v6M58 29v6" /></svg>
+                    <h3 data-i18n="sys.c1.t"></h3>
+                    <p data-i18n="sys.c1.p"></p>
+                </div></article>
+                <article class="lp-sys-card"><div class="lp-sys-in">
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 44h48M12 44c0-9 8-15 20-15s20 6 20 15M32 29v-5M26 24h12M18 52h28" /></svg>
+                    <h3 data-i18n="sys.c2.t" data-i18n-html></h3>
+                </div></article>
+                <article class="lp-sys-card"><div class="lp-sys-in">
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 50V14M8 50h48" /><path d="M16 42l12-12 9 8 17-20" /><path d="M46 18h8v8" /></svg>
+                    <h3 data-i18n="sys.c3.t" data-i18n-html></h3>
+                </div></article>
+            </div>
+        </section>
+
+        <!--==================== ABOUT (short) ====================-->
+        <section class="ab" id="about">
+            <h2 class="ab-title"><span data-i18n="ab.title"></span></h2>
+            <div class="ab-photo">
+                <img src="image/coach-about.jpg" alt="Assem Altamimy" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <h3 class="ab-lead" data-i18n="ab.lead"></h3>
+            <h4 class="ab-name" data-i18n="ab.name"></h4>
+            <p class="ab-text" data-i18n="ab.t1"></p>
+            <div class="ab-certs">
+                <div class="ab-cert"><b>ISSA</b><span>Certified Fitness Trainer</span></div>
+                <div class="ab-cert"><b>ISSA</b><span>Specialist in Fitness Nutrition</span></div>
+                <div class="ab-cert"><b>PN1</b><span>Precision Nutrition Level 1</span></div>
+            </div>
+            <p class="ab-text" data-i18n="ab.t2"></p>
+            <a href="about.html" class="ab-btn">
+                <span data-i18n="ab.btn"></span>
+                <svg viewBox="0 0 44 30" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M41 15H4M16 3L4 15l12 12" /></svg>
+            </a>
+            <div class="ab-sign">ASSEM ALTAMIMY</div>
+        </section>
+
+        <!--==================== PACKAGES ====================-->
+        <section class="pk" id="packages">
+            <h2 class="pk-title" data-i18n="pk.title"></h2>
+            <p class="pk-sub" data-i18n="pk.sub"></p>
+            <div class="pk-rule"></div>
+            <div class="pk-toggle" role="tablist">
+                <button type="button" class="pk-tab" data-weeks="4" data-i18n="pk.w4"></button>
+                <button type="button" class="pk-tab active" data-weeks="12" data-i18n="pk.w12"></button>
+            </div>
+            <div class="pk-list" id="pkList"></div>
+        </section>
+
+        <section class="services section" id="services" >
+            <h2 data-i18n="o.serh2" class="section__title">What I Do</h2>
+            <div class="services__container container grid">
+                <article class="services__card start">
+                    <i class="fa-solid fa-square-phone services__icon"></i>
+                    <h2 data-i18n="o.ser1" class="services__title">Join Now</h2>
+                    <p data-i18n="o.serp1" class="services__description">Click "Join Now" and start your fitness journey.</p>
+                </article>
+                <article class="services__card Register">
+                    <i class="fa-solid fa-calendar-day services__icon"></i>
+                    <h2 data-i18n="o.ser2" class="services__title">Register</h2>
+                    <p data-i18n="o.serp2" class="services__description">Fill out the registration form with your information.</p>
+                </article>
+                <article class="services__card Diet">
+                    <i class="fa-solid fa-clipboard-list services__icon"></i>
+                    <h2 data-i18n="o.ser3" class="services__title">Diet & Workout Plan</h2>
+                    <p data-i18n="o.serp3" class="services__description">Receive a customized diet and workout plan tailored to your goals.</p>
+                </article>
+                <article class="services__card test">
+                    <i class="fa-solid fa-person-chalkboard services__icon"></i>
+                    <h2 data-i18n="o.ser4" class="services__title">Cooking E-Book</h2>
+                    <p data-i18n="o.serp4" class="services__description">Receive a cooking e-book with healthy recipes.</p>
+                </article>
+                <article class="services__card Progress__Updates">
+                    <i class="fa-solid fa-users services__icon"></i>
+                    <h2 data-i18n="o.ser5" class="services__title">Progress Updates</h2>
+                    <p data-i18n="o.serp5" class="services__description">Send your progress photos every 14 days for diet plan updates.</p>
+                </article>
+                <article class="services__card DailyS__upport">
+                    <i class="fa-solid fa-bell-concierge services__icon"></i>
+                    <h2 data-i18n="o.ser6" class="services__title">Daily Support</h2>
+                    <p data-i18n="o.serp6" class="services__description">Receive daily support and guidance, with responses within 24 hours.</p>
+                </article>
+            </div>
+        </section>
+
+        
+
+        
+        <!--==================== Steps ====================-->
+        
+        
+
+        
+
+        <!--==================== PACKAGES (client design) ====================-->
+        
+        <section class="plll">
+
+            <section class="containerclient section grid">
+                <h2 data-i18n="o.clienth2" class="section__title hoho">
+                    What Our Client Say About Us
+                </h2>
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        <div class="user-text active-text">
+                            <i class="fas fa-quote-left"></i>
+                            <p data-i18n="o.clientp1">
+                                First, I want to say that if I continued to thank you for a year, I still wouldn't do justice to your help. I can't believe that all this progress happened in just one month. I was 89.5 kilograms, and now I'm down to 80 at home. I really can't believe
+                                it. I'm so happy, and I can't believe that I've noticed the change in myself in every way. I want to thank everyone and thank the circumstances that allowed me to start this journey with you. I don't know what to say, but
+                                I'm incredibly happy. Thank you so much. 🥺🥺🥺❤️❤️❤️❤️❤️❤️ </p>
+                            <span data-i18n="o.clientspan1">SARA</span>
+                        </div>
+                        <div class="user-text">
+                            <i class="fas fa-quote-left"></i>
+                            <p data-i18n="o.clientp2">
+                                Captain Asim, when I woke up and weighed myself as you told me, I found that I'm now 60 kilograms. I had started at 49 kilograms, and I can't believe it. I wasn't gaining weight at all. I don't know what to say. I swear, you are the best coach I've ever
+                                worked with. The credit goes to you and to God. Without you, I wouldn't have achieved anything. I've really tried so many times and never reached any results, and I had lost hope. Insha'Allah, we'll achieve even better
+                                results than this. 😍💪🏻 </p>
+                            <span data-i18n="o.clientspan2">SALMA</span>
+                        </div>
+                        <div class="user-text">
+                            <i class="fas fa-quote-left"></i>
+                            <p data-i18n="o.clientp3">
+                                This is the first time I'm speaking like this, but honestly, my body has changed 180 degrees in less than a week. Asim, you've truly changed my life, and my self-esteem was deeply affected by my weight. Inshallah, together we will achieve even better.
+                                I might be far from being your official trainee, but I support you and you're genuinely a very kind person. May God bless you with all the best, and I can't express enough how thankful I am. ❤️❤️❤️❤️❤️ </p>
+                            <span data-i18n="o.clientspan3">AHMED</span>
+                        </div>
+                        
+                        
+                    </div>
+                    <div class="testimonial-pic">
+                        <img src="image/sara.webp" class="user-pic active-pic" onclick="showReview(event)">
+                        <img src="image/salma.webp" class="user-pic" onclick="showReview(event)">
+                        <img src="image/ahmed.webp" class="user-pic" onclick="showReview(event)">
+                        <!-- <img src="image/12.webp" class="user-pic" onclick="showReview(event)">
+            <img src="image/13.webp" class="user-pic" onclick="showReview(event)"> -->
+                    </div>
+
+                </div>
+                <a data-i18n="o.see" href="https://www.instagram.com/stories/highlights/17931535855355577/" class="pricing__button kola">See More</a>
+
+            </section>
+
+        </section>
+
+        <footer id="footer" class="footer">
+            <div class="footer__container container grid">
+                <div>
+                    <a href="#home" class="footer__logo">
+                        <span class="logo-for-dark"><img src="image/whitelogo.webp" alt="Assem Altamimy" onerror="this.replaceWith(document.createTextNode('ASSEM ALTAMIMY'))"></span>
+                        <span class="logo-for-light"><img src="image/blacklogo.webp" alt="Assem Altamimy" onerror="this.replaceWith(document.createTextNode('ASSEM ALTAMIMY'))"></span>
+                    </a>
+                    <p class="footer__Description" data-i18n="f.tag"></p>
+                </div>
+                <div class="footer__content">
+                    <div>
+                        <h3 class="footer__title" data-i18n="f.menu"></h3>
+                        <ul class="footer__links">
+                            <li><a href="#home" class="footer__link" data-i18n="nav.home"></a></li>
+                            <li><a href="#blogs" class="footer__link" data-i18n="nav.results"></a></li>
+                            <li><a href="#packages" class="footer__link" data-i18n="nav.packages"></a></li>
+                            <li><a href="about.html" class="footer__link" data-i18n="nav.story"></a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="footer__title" data-i18n="f.info"></h3>
+                        <ul class="footer__links">
+                            <li><a href="#about" class="footer__link" data-i18n="f.about"></a></li>
+                            <li><a href="#services" class="footer__link" data-i18n="f.start"></a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="footer__title" data-i18n="f.social"></h3>
+                        <ul class="footer__socail">
+                            <a href="https://www.instagram.com/assemaltamimy/" target="_blank" rel="noopener" class="footer__socail-link" aria-label="Instagram"><i class="fa-brands fa-square-instagram"></i></a>
+                            <a href="https://www.tiktok.com/@assemaltamimy?_t=8fh773Stf1x&_r=1" target="_blank" rel="noopener" class="footer__socail-link" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__info container">
+                <div class="footer__card">
+                    <img src="image/paypal.webp" alt="">
+                    <img src="image/mastercard.webp" alt="">
+                    <img src="image/vodafon.webp" alt="">
+                </div>
+                <span class="footer__copy">&#169; <a href="https://api.whatsapp.com/send?phone=+201005718132">MoAlramly</a> · <span data-i18n="f.rights"></span></span>
+            </div>
+        </footer>
+    </main>
+    <div class="loading">Loading&#8230;</div>
+    <a href="https://api.whatsapp.com/send?phone=+201021271458" class="whatsapp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp wahtsapp-icon"></i></a>
+    <a href="#" class="scrollup" id="scroll-up" aria-label="Up"><i class="fa-solid fa-circle-arrow-up"></i></a>
+
+    <script src="js/swiper-bundle.min.js"></script>
+    <script src="js/lang-common.js"></script>
+    <script src="js/lang-home.js"></script>
+    <script src="js/lang-checkout.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/home.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>if (window.AOS) AOS.init({ offset: 120, duration: 900, once: true });</script>
+</body>
+
+</html>

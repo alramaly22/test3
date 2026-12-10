@@ -1,0 +1,41 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>{% block title %}لوحة التحكم{% endblock %} | عاصم التميمي</title>
+<script>try{var t=localStorage.getItem('dash-theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+<aside class="side" id="side">
+  <a class="brand" href="{% url 'dashboard' %}"><span class="dot"></span>ASSEM <b>ALTAMIMY</b></a>
+  <nav>
+    <a href="{% url 'dashboard' %}" class="{% if nav == 'overview' %}on{% endif %}"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/></svg>نظرة عامة</a>
+    <a href="{% url 'dashboard_orders' %}" class="{% if nav == 'orders' %}on{% endif %}"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>الطلبات والعملاء</a>
+    <a href="/admin/payments/package/"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8zM7 7h.01"/></svg>الباقات والأسعار</a>
+    <a href="/admin/"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>إدارة Django</a>
+    <a href="/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>الموقع</a>
+  </nav>
+  <div class="side-foot">
+    <span>{{ request.user.get_username }}</span>
+    <form method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button class="link">خروج</button></form>
+  </div>
+</aside>
+<div class="main">
+  <header class="top">
+    <button class="icon burger" id="burger" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <h1>{% block h1 %}{% endblock %}</h1>
+    <div class="top-r">{% block topright %}{% endblock %}
+      <button class="icon" id="themeBtn" aria-label="الثيم"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
+    </div>
+  </header>
+  <main class="wrap">{% block content %}{% endblock %}</main>
+</div>
+<script src="/js/vendor/chart.umd.js"></script>
+<script src="/js/dashboard.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

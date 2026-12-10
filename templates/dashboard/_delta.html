@@ -1,0 +1,1 @@
+{% if d is None %}<span class="dl flat">—</span>{% elif d > 0 %}<span class="dl up">▲ {{ d|floatformat:"-1" }}%</span>{% elif d < 0 %}<span class="dl down">▼ {{ d|floatformat:"-1"|cut:"-" }}%</span>{% else %}<span class="dl flat">0%</span>{% endif %}

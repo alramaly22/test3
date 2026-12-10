@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-form-src="en">
+
+<head>
+    <meta charset="UTF-8">
+    <script src="js/site.js"></script>
+    <link rel="shortcut icon" href="image/blacklogo.webp" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:type" content="website" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Assem Altamimy is a certified fitness trainer and nutrition expert who helps individuals change their mindsets and adopt healthier lifestyles. With over 9 years of experience in the fitness industry and multiple certifications, Assem offers customized fitness and nutrition programs to help clients achieve their goals through flexible plans. Learn how to improve your health and fitness with Assem Altamimy."
+    />
+    <meta property="og:title" content="Assem Altamimy - Certified Fitness Trainer and Nutrition Expert" />
+    <meta property="og:description" content="Assem Altamimy is a certified fitness trainer and nutrition expert who helps individuals change their mindsets and adopt healthier lifestyles. With over 9 years of experience in the fitness industry and multiple certifications, Assem offers customized fitness and nutrition programs to help clients achieve their goals through flexible plans. Learn how to improve your health and fitness with Assem Altamimy."
+    />
+
+    <link rel="stylesheet" href="css/masterform.css">
+    <link rel="stylesheet" href="css/mm.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,800&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/form-theme.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer"
+    />
+    <title>Form</title>
+</head>
+
+<body>
+    <header class="sb-header" id="header">
+        <div class="sb-in">
+            <a href="index.html" class="sb-logo" aria-label="Assem Altamimy">
+                <span class="logo-for-dark"><img src="image/whitelogo.webp" alt="Assem Altamimy" onerror="this.replaceWith(document.createTextNode('ASSEM ALTAMIMY'))"></span>
+                <span class="logo-for-light"><img src="image/blacklogo.webp" alt="Assem Altamimy" onerror="this.replaceWith(document.createTextNode('ASSEM ALTAMIMY'))"></span>
+            </a>
+            <nav class="sb-nav" id="sb-nav">
+                <a href="index.html#home" data-i18n="nav.home">الرئيسية</a>
+                <a href="about.html" data-i18n="nav.story">قصتي</a>
+                <a href="index.html#blogs" data-i18n="nav.results">النتائج</a>
+                <a href="index.html#packages" data-i18n="nav.packages">الباقات</a>
+            </nav>
+            <div class="sb-ctrl">
+                <button type="button" class="sb-btn sb-lang" data-lang-toggle data-i18n-attr="aria-label:lang.aria" aria-label="Language"><span data-i18n="lang.btn">EN</span></button>
+                <button type="button" class="sb-btn sb-theme" data-theme-toggle data-i18n-attr="aria-label:theme.aria" aria-label="Theme">
+                    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>
+                </button>
+                <button type="button" class="sb-burger" id="sb-burger" data-i18n-attr="aria-label:menu.aria" aria-label="Menu"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+
+
+
+
+    <button class="button" id="toggleButton">Get Start</button>
+    <section class="wrapper hidden" id="imageSection">
+        <div class="form signup">
+            <!-- multistep form -->
+
+
+            <form id="msform">
+                <!-- progressbar -->
+                <ul id="progressbar">
+                    <li class="active"></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                </ul>
+                <!-- fieldsets -->
+                <fieldset class="fi">
+                    <h2 class="fs-title">Question 1</h2>
+                    <label class="lab" for="name">Your Name</label>
+                    <input type="text" name="CAT_Custom_1" id="name" placeholder="Name" />
+                    <label class="lab" for="age">Your Age</label>
+                    <input type="number" name="CAT_Custom_2" id="age" placeholder="Age" required />
+
+                    <label class="lab" for="email">Your Email</label>
+                    <input type="email" required name="email" id="email" placeholder="Email" pattern=".+@gmail\.com" title="Please enter a valid email address with the domain @gmail.com" />
+
+                    <input type="button" name="next" class="next action-button" value="Next" />
+                </fieldset>
+
+                <fieldset>
+                    <h2 class="fs-title">Question 2</h2>
+                    <label for="CAT_Custom_2">Your Height?</label>
+                    <div class="range">
+                        <div class="range__content">
+                            <div class="range__slider">
+                                <div class="range__slider-line" id="range-line"></div>
+                            </div>
+
+                            <div class="range__thumb" id="range-thumb">
+                                <div class="range__value">
+                                    <span class="range__value-number" id="range-number">50</span>
+                                </div>
+                            </div>
+
+                            <input type="range" class="range__input" id="range-input" min="0" max="200" value="50" step="1">
+                        </div>
+                    </div>
+                    <input type="button" name="previous" class="previous action-button" required value="Previous" />
+                    <input type="button" name="next" class="next action-button" value="Next" />
+                </fieldset>
+
+                <!-- مُدخل نطاق الوزن -->
+                <fieldset>
+                    <h2 class="fs-title">Question 3</h2>
+                    <label for="range-weight">Your Weight?</label>
+                    <div class="range">
+                        <div class="range__content">
+                            <div class="range__slider">
+                                <div class="range__slider-line" id="range-weight-line"></div>
+                            </div>
+
+                            <div class="range__thumb" id="range-weight-thumb">
+                                <div class="range__value">
+                                    <span class="range__value-number" id="range-weight-number">50</span>
+                                </div>
+                            </div>
+
+                            <input type="range" class="range__input" id="range-weight" min="0" max="150" value="50" step="1">
+                        </div>
+                    </div>
+                    <input type="button" name="previous" class="previous action-button" required value="Previous" />
+                    <input type="button" name="next" class="next action-button" value="Next" />
+                </fieldset>
+
+
+                <fieldset>
+                    <h2 class="fs-title">Question 4</h2>
+                    <h3 class="fs-subtitle">How did you hear about us?</h3>
+                    <!-- قم بإضافة ملصق للحقل -->
+                    <!-- <label for="CAT_Custom_4">Source:</label> -->
+                    <textarea class="form-control" name="CAT_Custom_4" id="CAT_Custom_4" rows="2" required onkeydown="if(this.value.length>=4000)this.value=this.value.substring(0,3999);"></textarea>
+                    <input type="button" name="previous" class="previous action-button" value="Previous" />
+                    <input type="button" name="next" class="next action-button" value="Next" />
+                </fieldset>
+
+                <fieldset>
+                    <h2 class="fs-title">Question 5</h2>
+                    <h3 class="fs-subtitle">Did you have any of these issues with your ex coach?</h3>
+                    <div class="checkbox-container">
+                        <label>
+                <input class="checkboxo" type="checkbox" name="CAT_Custom_5[]" value="Workouts were too tough"> Workouts were too tough
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="CAT_Custom_5[]" value="NO FOLLOW UP"> No follow-up
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="CAT_Custom_5[]" value="DIDN'T MOTIVATE ME"> Didn't motivate me
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="CAT_Custom_5[]" value="Nutrition plan was costly"> Nutrition plan was costly
+            </label>
+                    </div>
+                    <input type="button" name="previous" class="previous action-button" value="Previous" />
+                    <input type="button" name="next" class="next action-button" value="Next" />
+                </fieldset>
+
+                <!-- Question 5.1 -->
+                <fieldset>
+                    <h2 class="fs-title">Question 6</h2>
+                    <h3 class="fs-subtitle">Have you followed a diet before?</h3>
+
+                    <div class="f">
+                        <div class="fy">
+                            <label for="diet-yes">Yes</label>
+                            <input class="checkboxo" type="radio" name="diet_before" id="diet-yes" value="Yes">
+                        </div>
+
+                        <div class="fn">
+                            <label for="diet-no">No</label>
+                            <input class="checkboxo" type="radio" name="diet_before" id="diet-no" value="No">
+                        </div>
+                    </div>
+
+                    <input type="button" name="previous" class="previous action-button" value="Previous" />
+                    <input type="button" name="next" class="next action-button" value="Next" />
+                </fieldset>
+
+                <!-- Question 5.2 -->
+                <fieldset>
+                    <h2 class="fs-title">Question 7</h2>
+                    <h3 class="fs-subtitle">If yes, how long ago was your last diet?</h3>
+
+                    <div class="checkbox-container">
+                        <label>
+          <input class="checkboxo" type="radio" name="last_diet" value="Less than 1 month"> Less than 1 month
+      </label>
+                        <label>
+          <input class="checkboxo" type="radio" name="last_diet" value="1–3 months ago"> 1–3 months ago
+      </label>
+                        <label>
+          <input class="checkboxo" type="radio" name="last_diet" value="3–6 months ago"> 3–6 months ago
+      </label>
+                        <label>
+          <input class="checkboxo" type="radio" name="last_diet" value="More than 6 months ago"> More than 6 months ago
+      </label>
+                    </div>
+
+                    <input type="button" name="previous" class="previous action-button" value="Previous" />
+                    <input type="button" name="next" class="next action-button" value="Next" />
+                </fieldset>
+
+                <!-- Question 5.3 -->
+                <fieldset>
+                    <h2 class="fs-title">Question 8</h2>
+                    <h3 class="fs-subtitle">What usually causes you to break your diet?</h3>
+
+                    <textarea required name="diet_break_reason" id="diet_break_reason" rows="3" onkeydown="if(this.value.length>=4000)this.value=this.value.substring(0,3999);"></textarea>
+
+                    <input type="button" name="previous" class="previous action-button" value="Previous" />
+                    <input type="button" name="next" class="next action-button" value="Next" />
+                </fieldset>
+
+                <!-- Question 9 NEW -->
+                <!-- Question 9 NEW -->
+                <fieldset>
+                    <h2 class="fs-title">Question 9</h2>
+                    <h3 class="fs-subtitle">Supplements you take currently:</h3>
+
+                    <textarea class="form-control" name="supplements" id="supplements" rows="3" required onkeydown="if(this.value.length>=4000)this.value=this.value.substring(0,3999);"></textarea>
+
+                    <input type="button" name="previous" class="previous action-button" value="Previous" />
+                    <input type="button" name="next" class="next action-button" value="Next" />
+                </fieldset>
+
+                <!-- Question 10 NEW -->
+                <fieldset>
+                    <h2 class="fs-title">Question 10</h2>
+                    <h3 class="fs-subtitle">Are you currently exercising?</h3>
+
+                    <div class="checkbox-container">
+                        <label>
+          <input class="checkboxo" type="radio" name="current_exercise" value="No"> No
+      </label>
+                        <label>
+          <input class="checkboxo" type="radio" name="current_exercise" value="Sometimes"> Sometimes
+      </label>
+                        <label>
+          <input class="checkboxo" type="radio" name="current_exercise" value="Regularly"> Regularly
+      </label>
+                    </div>
+
+                    <input type="button" name="previous" class="previous action-button" value="Previous" />
+                    <input type="button" name="next" class="next action-button" value="Next" />
+                </fieldset>
+
+                <!-- Question 11 NEW -->
+                <fieldset>
+                    <h2 class="fs-title">Question 11</h2>
+                    <h3 class="fs-subtitle">How long have you been consistently training?</h3>
+
+                    <div class="checkbox-container">
+                        <label>
+          <input class="checkboxo" type="radio" name="training_experience" value="Less than 6 months"> Less than 6 months
+      </label>
+                        <label>
+          <input class="checkboxo" type="radio" name="training_experience" value="6 months – 1 year"> 6 months – 1 year
+      </label>
+                        <label>
+          <input class="checkboxo" type="radio" name="training_experience" value="1 – 2 years"> 1 – 2 years
+      </label>
+                        <label>
+          <input class="checkboxo" type="radio" name="training_experience" value="More than 2 years"> More than 2 years
+      </label>
+                    </div>
+
+                    <input type="button" name="previous" class="previous action-button" value="Previous" />
+                    <input type="button" name="next" class="next action-button" value="Next" />
+                </fieldset>
+
+
+                <fieldset>
+                    <h2 class="fs-title">Question 12</h2>
+                    <h3 class="fs-subtitle">Do you have diabetes or high blood pressure?</h3>
+                    <!-- قم بإضافة ملصق للحقل -->
+                    <div class="f">
+                        <div class="fy">
+                            <label for="diabetes-yes">Yes</label>
+                            <input class="checkboxo" type="radio" name="CAT_Custom_6" id="diabetes-yes" width="15px" value="Yes" required>
+                            <!-- تعيين القيمة "نعم" للإجابة الإيجابية -->
+                        </div>
+
+                        <div class="fn">
+                            <label for="diabetes-no">No</label>
+                            <input class="checkboxo" type="radio" name="CAT_Custom_6" id="diabetes-no" value="No" required>
+                            <!-- تعيين القيمة "لا" للإجابة السلبية -->
+                        </div>
+                    </div>
+
+                    <input type="button" name="previous" class="previous action-button" value="Previous" />
+                    <input type="button" name="next" class="next action-button" value="Next" />
+                </fieldset>
+
+                <fieldset>
+                    <h2 class="fs-title">Question 13</h2>
+                    <h3 class="fs-subtitle">Choose up to 3 types of protein you like:</h3>
+                    <div class="checkbox-container">
+                        <label>
+                <input class="checkboxo" type="checkbox" name="postgraduate_qualifications[]" value="Chicken Breast"> Chicken Breast
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="postgraduate_qualifications[]" value="Red Meat"> Red Meat
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="postgraduate_qualifications[]" value="Tilapia Fillet"> Tilapia Fillet
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="postgraduate_qualifications[]" value="Salmon"> Salmon
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="postgraduate_qualifications[]" value="Eggs"> Eggs
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="postgraduate_qualifications[]" value="Cottage Cheese"> Cottage Cheese
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="postgraduate_qualifications[]" value="Green yogurt"> green yogurt
+            </label>
+                    </div>
+
+                    <input type="button" name="previous" class="previous action-button" value="Previous" />
+                    <input type="button" name="next" class="next action-button" value="Next" />
+                </fieldset>
+
+
+
+
+
+                <fieldset>
+                    <h2 class="fs-title">Question 14</h2>
+                    <h3 class="fs-subtitle">Choose up to 3 carbohydrate sources you prefer?</h3>
+                    <div class="checkbox-container">
+                        <label>
+                <input class="checkboxo" type="checkbox" name="carbohydrate_preference[]" value="White Rice"> White Rice
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="carbohydrate_preference[]" value="Brown Toast"> Brown Toast
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="carbohydrate_preference[]" value="Potatoes"> Potatoes
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="carbohydrate_preference[]" value="Sweet Potatoes"> Sweet Potatoes
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="carbohydrate_preference[]" value="Oats"> Oats
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="carbohydrate_preference[]" value="Pasta"> Pasta
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="carbohydrate_preference[]" value="Rice Cakes"> Rice Cakes
+            </label>
+                    </div>
+
+                    <input type="button" name="previous" class="previous action-button" value="Previous" />
+                    <input type="button" name="next" class="next action-button" value="Next" />
+                </fieldset>
+
+
+                <fieldset>
+                    <h2 class="fs-title">Question 15</h2>
+                    <h3 class="fs-subtitle">Select up to two types of nuts you like:</h3>
+                    <div class="checkbox-container">
+                        <label>
+                <input class="checkboxo" type="checkbox" name="food" value="Almonds"> Almonds
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="food" value="Peanuts"> Peanuts
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="food" value="Hazelnuts"> Hazelnuts
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="food" value="Cashews"> Cashews
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="food" value="Walnuts"> Walnuts
+            </label>
+                        <label>
+                <input type="checkbox" name="food" value="Macadamia Nuts"> Macadamia Nuts
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="food" value="Pistachios"> Pistachios
+            </label>
+                    </div>
+
+                    <input type="button" name="previous" class="previous action-button" value="Previous" />
+                    <input type="button" name="next" class="next action-button" value="Next" />
+                </fieldset>
+
+                <fieldset>
+                    <h2 class="fs-title">Question 16</h2>
+                    <h3 class="fs-subtitle">Select up to 2 types of fruits you like:</h3>
+                    <div class="checkbox-container">
+                        <label>
+                <input class="checkboxo" type="checkbox" name="fruits" value="Strawberries" required> Strawberries
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="fruits" value="Pineapple" required> Pineapple
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="fruits" value="Cantaloupe"> Cantaloupe
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="fruits" value="Kiwi"> Kiwi
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="fruits" value="Green Apple"> Green Apple
+            </label>
+
+                    </div>
+
+                    <input type="button" name="previous" class="previous action-button" value="Previous" />
+                    <input type="button" name="next" class="next action-button" value="Next" />
+                </fieldset>
+
+
+                <fieldset>
+                    <h2 class="fs-title">Question 17</h2>
+                    <h3 class="fs-subtitle">What is your typical daily meal without any diet restrictions?</h3>
+                    <!-- <label for="CAT_Custom_11">Your Answer:</label> -->
+                    <input type="text" name="CAT_Custom_11" id="CAT_Custom_11" required onkeydown="if(this.value.length>=4000)this.value=this.value.substring(0,3999);" />
+                    <input type="button" name="previous" class="previous action-button" value="Previous" />
+                    <input type="button" name="next" class="next action-button" value="Next" />
+                </fieldset>
+
+
+                <fieldset>
+                    <h2 class="fs-title">Question 18</h2>
+                    <h3 class="fs-subtitle">What foods would you like to include in your diet?</h3>
+                    <!-- <label for="diet_foods">List of Foods:</label> -->
+                    <input type="text" name="diet_foods" id="diet_foods" required onkeydown="if(this.value.length>=4000)this.value=this.value.substring(0,3999);" />
+                    <input type="button" name="previous" class="previous action-button" value="Previous" />
+                    <input type="button" name="next" class="next action-button" value="Next" />
+                </fieldset>
+
+                <fieldset>
+                    <h2 class="fs-title">Question 19</h2>
+                    <h3 class="fs-subtitle">Foods You Can't Eat?</h3>
+                    <!-- <label for="foods_not_eaten">List any foods that you can't eat:</label> -->
+                    <textarea required name="foods_not_eaten" id="foods_not_eaten" rows="4" cols="50"></textarea>
+                    <input type="button" name="previous" class="previous action-button" value="Previous" />
+                    <input type="button" name="next" class="next action-button" value="Next" />
+                </fieldset>
+
+                <fieldset>
+                    <h2 class="fs-title">Question 20</h2>
+                    <h3 class="fs-subtitle">Your Goal During the Follow-up Period?</h3>
+                    <div class="checkbox-container">
+                        <label>
+                <input class="checkboxo" type="checkbox" name="goal[]" value="Weight Loss"> Weight Loss 
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="goal[]" value="Gain Muscle Mass"> Gain Muscle Mass
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="goal[]" value="Get Shredded"> Get Shredded
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="goal[]" value="Fat Loss & Gain Muscles"> Fat Loss & Gain Muscles
+            </label>
+                    </div>
+                    <input type="button" name="previous" class="previous action-button" value="Previous" />
+                    <input type="button" name="next" class="next action-button" value="Next" />
+                </fieldset>
+
+
+                <fieldset>
+                    <h2 class="fs-title">Question 21</h2>
+                    <h3 class="fs-subtitle">Do you prefer training at home or at the gym?</h3>
+
+                    <div class="f">
+                        <div class="fy">
+                            <label for="training-home">Home</label>
+                            <input type="radio" id="training-home" name="training_location" value="home">
+                        </div>
+
+                        <div class="fn">
+                            <label for="training-gym"> Gym</label>
+                            <input type="radio" id="training-gym" name="training_location" value="gym">
+                        </div>
+                    </div>
+
+                    <input type="button" name="previous" class="previous action-button" value="Previous" />
+                    <input type="button" name="next" class="next action-button" value="Next" />
+                </fieldset>
+
+
+
+                <fieldset>
+                    <h2 class="fs-title">Question 22</h2>
+                    <h3 class="fs-subtitle">Number of Meals?</h3>
+                    <div class="checkbox-container">
+                        <label>
+                <input class="checkboxo" type="checkbox" name="mealCount" value="3 meals"> 3 meals
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="mealCount" value="4 meals"> 4 meals
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="mealCount" value="5 meals"> 5 meals
+            </label>
+                        <label>
+                <input class="checkboxo" type="checkbox" name="mealCount" value="6 meals"> 6 meals
+            </label>
+                    </div>
+                    <input type="button" name="previous" class="previous action-button" value="Previous" />
+                    <input type="button" name="next" class="next action-button" value="Next" />
+                </fieldset>
+
+                <fieldset>
+                    <h2 class="fs-title">Question 23</h2>
+                    <h3 class="fs-subtitle">How Many Days Per Week Do You want To Training ?</h3>
+                    <div class="radio-container">
+                        <div class="ff">
+                            <div class="f1"> <label class="f1">
+            <input class="radio" type="radio" name="trainingDays" value="3 days per week"> 3 days per week
+        </label></div>
+                            <div class="f2">
+                                <label class="f2">
+                <input class="radio" type="radio" name="trainingDays" value="3-5 days per week"> 3-5 days per week
+            </label>
+                            </div>
+                            <div class="f3">
+                                <label class="f3">
+                    <input class="radio" type="radio" name="trainingDays" value="more than 5 days per week"> More than 5 days per week
+                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="button" name="previous" class="previous action-button" value="Previous" />
+                    <input type="button" name="next" class="next action-button" value="Next" />
+                </fieldset>
+
+                <fieldset>
+                    <h2 class="fs-title">Question 24</h2>
+                    <h3 class="fs-subtitle">What package did you choose in terms of pricing ?</h3>
+                    <div class="radio-container">
+                        <div class="ff">
+                            <div class="f1"> <label class="f1">
+            <input class="radio" type="radio" name="package" value="Training Program Only"> Training Program Only
+        </label></div>
+                            <div class="f2">
+                                <label class="f2">
+                <input class="radio" type="radio" name="package" value="Nutrition Program Only"> Nutrition Program Only
+            </label>
+                            </div>
+                            <div class="f4">
+                                <label class="f4">
+                <input class="radio" type="radio" name="package" value="Vip"> Vip
+            </label>
+                            </div>
+                            <div class="f3">
+                                <label class="f3">
+                    <input class="radio" type="radio" name="package" value="Gold"> Gold
+                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="button" name="previous" class="previous action-button" value="Previous" />
+                    <input type="button" id="sendToWhatsApp" class="submit action-button" value="Send" />
+                </fieldset>
+
+    </section>
+
+    </form>
+    </div>
+    
+    <!--========== whatsapp ==========-->
+
+
+    <a href="https://api.whatsapp.com/send?phone=+201055255960" class="whatsapp">
+        <i class="fa-brands fa-whatsapp wahtsapp-icon"></i>
+    </a>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // اختر زر "Send to WhatsApp" باستخدام معرف الزر
+            const sendToWhatsAppButton = document.getElementById("sendToWhatsApp");
+
+            // اضبط رقم الواتساب الهدف هنا
+            const whatsappNumber = "+201055255960";
+
+            sendToWhatsAppButton.addEventListener("click", function() {
+                // جمع جميع الإجابات من النموذج هنا واستخدامها لإنشاء الرسالة
+                const name = document.getElementById("name").value;
+                const age = document.getElementById("age").value;
+                const email = document.getElementById("email").value;
+                const rangeValue = document.getElementById("range-number").textContent; // احصل على قيمة المدى
+                const rangeWeight = document.getElementById("range-weight-number").textContent; // احصل على قيمة المدى (الوزن)
+                const source = document.getElementById("CAT_Custom_4").value; // احصل على قيمة السؤال الرابع
+                // const trainingExperience = document.getElementById("CAT_Custom_5").value; // احصل على قيمة السؤال الخامس
+                const diabetesOrHighBloodPressure = document.querySelector('input[name="CAT_Custom_6"]:checked') ?.value || "Not answered"; // احصل على إجابة السؤال السادس
+                // احصل على قيم البروتينات المختارة
+                const selectedProteins = Array.from(document.querySelectorAll('input[name="postgraduate_qualifications[]"]:checked'))
+                    .map((checkbox) => checkbox.value)
+                    .slice(0, 3)
+                    .join(", ");
+                // جمع الاختيارات من السؤال الثامن (أقصى 3 اختيارات)
+                const selectedCarbohydrates = Array.from(document.querySelectorAll('input[name="carbohydrate_preference[]"]:checked'))
+                    .map((checkbox) => checkbox.value)
+                    .slice(0, 3)
+                    .join(", ");
+                // جمع الاختيارات من السؤال التاسع (أقصى 2 اختيارات)
+                const selectedNuts = Array.from(document.querySelectorAll('input[name="food"]:checked'))
+                    .map((checkbox) => checkbox.value)
+                    .slice(0, 2)
+                    .join(", ");
+                // جمع الاختيارات من السؤال العاشر (أقصى 2 اختيارات)
+                const selectedFruits = Array.from(document.querySelectorAll('input[name="fruits"]:checked'))
+                    .map((checkbox) => checkbox.value)
+                    .slice(0, 2)
+                    .join(", ");
+                const dailyMeal = document.getElementById("CAT_Custom_11").value; // احصل على إجابة السؤال الحادي عشر
+                const dietFoods = document.getElementById("diet_foods").value; // احصل على إجابة السؤال الثاني عشر
+                const foodsNotEaten = document.getElementById("foods_not_eaten").value;
+                // const goal = document.getElementById("goal").value;
+                const trainingLocation = document.querySelector('input[name="training_location"]:checked') ?.value || "Not answered"; // احصل على مكان التدريب
+                // const mealCount = document.getElementById("mealCount").value;
+
+
+                const exCoachIssues = Array.from(document.querySelectorAll('input[name="CAT_Custom_5[]"]:checked'))
+                    .map((checkbox) => checkbox.value)
+                    .join(", ");
+
+
+                const selectedGoals = Array.from(document.querySelectorAll('input[name="goal[]"]:checked'))
+                    .map((checkbox) => checkbox.value)
+                    .join(", ");
+                // احصل على عدد الوجبات من السؤال 16 (4-5)
+                const selectedMeals = Array.from(document.querySelectorAll('input[name="mealCount"]:checked'))
+                    .map((checkbox) => checkbox.value)
+                    .join(", ");
+
+                // احصل على إجابة السؤال السابع عشر
+                const trainingDays = document.querySelector('input[name="trainingDays"]:checked') ?.value || "Not answered";
+
+
+                // احصل على إجابة السؤال السابع عشر
+                const package = document.querySelector('input[name="package"]:checked') ?.value || "Not answered";
+                const dietBefore = document.querySelector('input[name="diet_before"]:checked') ?.value || "Not answered";
+
+                const lastDiet = document.querySelector('input[name="last_diet"]:checked') ?.value || "Not answered";
+
+                const dietBreakReason = document.getElementById("diet_break_reason").value;
+                const supplements = document.getElementById("supplements").value;
+
+                const currentExercise = document.querySelector('input[name="current_exercise"]:checked') ?.value || "Not answered";
+
+                const trainingExperience = document.querySelector('input[name="training_experience"]:checked') ?.value || "Not answered";
+                // بناء الرسالة
+                let message = `Name: ${name}
+Age: ${age}
+Email: ${email}
+Height: ${rangeValue}
+Weight: ${rangeWeight}
+hear about us: ${source}
+Ex Coach Issues: ${exCoachIssues}
+
+Followed Diet Before: ${dietBefore}
+Last Diet Time: ${lastDiet}
+Break Diet Reason: ${dietBreakReason}
+
+Supplements: ${supplements}
+Currently Exercising: ${currentExercise}
+Training Experience: ${trainingExperience}
+
+Diabetes or High Blood Pressure: ${diabetesOrHighBloodPressure}
+Proteins: ${selectedProteins}
+Carbohydrates: ${selectedCarbohydrates}
+Nuts: ${selectedNuts}
+Fruits: ${selectedFruits}
+Typical Daily Meal: ${dailyMeal}
+Foods for Diet: ${dietFoods}
+Foods You Can't Eat: ${foodsNotEaten}
+Goals: ${selectedGoals}
+Training Location: ${trainingLocation}
+Number of Meals: ${selectedMeals}
+Training Days: ${trainingDays}
+ package name: ${package}
+`; // تشفير الرسالة لاستخدامها في رابط WhatsApp
+                const encodedMessage = encodeURIComponent(message);
+
+                // إنشاء رابط WhatsApp بناءً على الرقم والرسالة
+                const whatsappLink = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodedMessage}`;
+
+                // Save the answers on the server, tied to the PAID order, then continue to WhatsApp as before.
+                const orderId = new URLSearchParams(window.location.search).get("order");
+                const fields = {
+                    "Name": name, "Age": age, "Email": email, "Height": rangeValue, "Weight": rangeWeight,
+                    "Hear about us": source, "Ex coach issues": exCoachIssues,
+                    "Followed diet before": dietBefore, "Last diet": lastDiet, "Break diet reason": dietBreakReason,
+                    "Supplements": supplements, "Currently exercising": currentExercise, "Training experience": trainingExperience,
+                    "Diabetes or high blood pressure": diabetesOrHighBloodPressure,
+                    "Proteins": selectedProteins, "Carbohydrates": selectedCarbohydrates, "Nuts": selectedNuts, "Fruits": selectedFruits,
+                    "Typical daily meal": dailyMeal, "Foods for diet": dietFoods, "Foods can't eat": foodsNotEaten,
+                    "Goals": selectedGoals, "Training location": trainingLocation, "Number of meals": selectedMeals,
+                    "Training days": trainingDays, "Package chosen in form": package
+                };
+                const csrf = (document.cookie.match(/(?:^|; )csrftoken=([^;]*)/) || [])[1] || "";
+                sendToWhatsAppButton.disabled = true;
+                fetch("/api/payments/orders/" + encodeURIComponent(orderId) + "/form/", {
+                    method: "POST", credentials: "same-origin",
+                    headers: { "Content-Type": "application/json", "X-CSRFToken": decodeURIComponent(csrf) },
+                    body: JSON.stringify({ fields: fields })
+                }).then(function(r) {
+                    if (!r.ok) throw new Error("save failed");
+                    // توجيه المستخدم إلى رابط WhatsApp
+                    window.location.href = whatsappLink;
+                }).catch(function() {
+                    sendToWhatsAppButton.disabled = false;
+                    alert(window.I18N ? I18N.t("form.saveerr") : "We couldn't save your answers. Please try again.");
+                });
+            });
+        });
+    </script>
+
+
+
+
+
+
+    <script>
+        /*=============== RANGE SLIDER JS FOR HEIGHT ===============*/
+        const rangeThumb = document.getElementById('range-thumb');
+        const rangeNumber = document.getElementById('range-number');
+        const rangeLine = document.getElementById('range-line');
+        const rangeInput = document.getElementById('range-input');
+
+        const rangeInputSlider = () => {
+            // تحويل القيمة إلى رقم صحيح
+            const convertedValue = parseInt(rangeInput.value, 10);
+            rangeNumber.textContent = `${convertedValue} cm`;
+
+            // حساب موضع المُسَنَّن بناءً على القيمة المحددة
+            const thumbPosition = rangeInput.value / rangeInput.max;
+            const space = rangeInput.offsetWidth - rangeThumb.offsetWidth;
+            rangeThumb.style.left = thumbPosition * space + 'px';
+
+            // تحديث عرض الخط المؤشر على المُدخل
+            rangeLine.style.width = rangeInput.value + '%';
+
+            // إرسال القيمة إلى وحدة تحكم المستعرض (console)
+            console.log(`القيمة المحسوبة: ${convertedValue} cm`);
+        };
+
+        rangeInput.addEventListener('input', rangeInputSlider);
+        rangeInputSlider();
+
+        /*=============== RANGE SLIDER JS FOR WEIGHT ===============*/
+        const rangeWeightThumb = document.getElementById('range-weight-thumb');
+        const rangeWeightNumber = document.getElementById('range-weight-number');
+        const rangeWeightLine = document.getElementById('range-weight-line');
+        const rangeWeightInput = document.getElementById('range-weight');
+
+        const rangeWeightInputSlider = () => {
+            // تحويل القيمة إلى رقم صحيح
+            const convertedValue = parseInt(rangeWeightInput.value, 10);
+            rangeWeightNumber.textContent = `${convertedValue} kg`;
+
+            // حساب موضع المُسَنَّن بناءً على القيمة المحددة
+            const thumbPosition = rangeWeightInput.value / rangeWeightInput.max;
+            const space = rangeWeightInput.offsetWidth - rangeWeightThumb.offsetWidth;
+            rangeWeightThumb.style.left = thumbPosition * space + 'px';
+
+            // تحديث عرض الخط المؤشر على المُدخل
+            rangeWeightLine.style.width = rangeWeightInput.value + '%';
+
+            // إرسال القيمة إلى وحدة تحكم المستعرض (console)
+            console.log(`الوزن المحسوب: ${convertedValue} kg`);
+        };
+
+        rangeWeightInput.addEventListener('input', rangeWeightInputSlider);
+        rangeWeightInputSlider();
+    </script>
+
+    <script>
+        // احصل على الزرار والقسم الصورة
+        const toggleButton = document.getElementById('toggleButton');
+        const imageSection = document.getElementById('imageSection');
+
+        // قم بإضافة مستمع لنقرة الزرار
+        toggleButton.addEventListener('click', function() {
+            // قم بإخفاء الزرار
+            toggleButton.style.display = 'none';
+            // قم بعرض القسم الصورة
+            imageSection.style.display = 'block';
+        });
+    </script>
+    <script>
+        /*=============== SHOW MENU ===============*/
+        const navMenu = document.getElementById('nav-menu'),
+            navToggle = document.getElementById('nav-toggle'),
+            navClose = document.getElementById('nav-close')
+
+        /*===== MENU SHOW =====*/
+        /* Validate if constant exists */
+        if (navToggle) {
+            navToggle.addEventListener('click', () => {
+                navMenu.classList.add('show-menu')
+            })
+        }
+
+        /*===== MENU HIDDEN =====*/
+        /* Validate if constant exists */
+        if (navClose) {
+            navClose.addEventListener('click', () => {
+                navMenu.classList.remove('show-menu')
+            })
+        }
+
+        /*=============== REMOVE MENU MOBILE ===============*/
+        const navLink = document.querySelectorAll('.nav__link')
+
+        const linkAction = () => {
+            const navMenu = document.getElementById('nav-menu')
+                // When we click on each nav__link, we remove the show-menu class
+            navMenu.classList.remove('show-menu')
+        }
+        navLink.forEach(n => n.addEventListener('click', linkAction))
+    </script>
+    <!-- jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.9.1/jquery.min.js" type="text/javascript"></script>
+    <script src="js/mianform.js"></script>
+    <!-- jQuery easing plugin -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.3/jquery.easing.min.js" type="text/javascript"></script>
+    <script src="js/lang-common.js"></script>
+    <script src="js/lang-form.js"></script>
+</body>
+
+</html>
